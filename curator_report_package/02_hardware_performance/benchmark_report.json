@@ -1,0 +1,22 @@
+{
+    "model_architecture": "YOLO11s-seg (Ultralytics)",
+    "layers": 113,
+    "parameters": 10067203,
+    "parameters_formatted": "10.07 M",
+    "gflops": 32.9,
+    "model_file_size_mb": 19.56,
+    "gpu_hardware": "NVIDIA GeForce GTX 1060 6GB",
+    "gpu_batch1_latency_ms": 19.98,
+    "gpu_batch1_fps": 50.0,
+    "gpu_peak_vram_mb": 122.7,
+    "gpu_full_pipeline_per_image": {
+        "preprocess_ms": 1.67,
+        "inference_ms": 19.94,
+        "postprocess_ms": 7.11,
+        "total_latency_ms": 28.72,
+        "pipeline_fps": 34.8
+    },
+    "cpu_hardware": "Host CPU (Intel)",
+    "cpu_batch1_latency_ms": 162.97,
+    "cpu_batch1_fps": 6.1
+}

@@ -1,0 +1,6 @@
+path: D:/cvat/dataset_mega_v2
+train: images/train
+val: images/val
+nc: 1
+names:
+- redness_rash
