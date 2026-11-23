@@ -1,4 +1,4 @@
-# 🔬 Facial Erythema & Redness Rash Instance Segmentation
+# Facial Erythema & Redness Rash Instance Segmentation
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg)](https://pytorch.org/)
@@ -11,7 +11,7 @@ An end-to-end deep learning pipeline for automated, high-precision instance segm
 
 ---
 
-## 🌟 Highlights
+## Highlights
 
 * **Pure Deep Learning Segmentation:** Replaces fragile heuristic color thresholding (e.g. $a^*$ channels, LAB colorimetry) with deep convolutional feature representations capable of generalizing across diverse skin tones (Fitzpatrick scale), lighting conditions, and profile camera angles.
 * **State-of-the-Art Accuracy:** Reached **94.2% Mask mAP50** and **90.5% Recall** over a verified validation set of clinical dermatology images.
@@ -21,7 +21,7 @@ An end-to-end deep learning pipeline for automated, high-precision instance segm
 
 ---
 
-## 📊 Benchmark & Validation Metrics
+## Benchmark & Validation Metrics
 
 Evaluated on a held-out clinical validation set ($N = 226$ facial images, $461$ ground-truth rash instances) after 80 epochs of transfer learning:
 
@@ -35,7 +35,7 @@ Evaluated on a held-out clinical validation set ($N = 226$ facial images, $461$ 
 
 ---
 
-## 🛠️ Repository Structure
+## Repository Structure
 
 ```
 facial-erythema-segmentation/
@@ -54,7 +54,7 @@ facial-erythema-segmentation/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Installation
 
@@ -90,7 +90,7 @@ CVAT_PASSWORD=your_password
 
 ---
 
-## 🔍 Running Inference
+## Running Inference
 
 Run inference on an image or directory of images. This generates native CVAT RLE masks while protecting lip contours:
 
@@ -115,7 +115,7 @@ python infer.py \
 
 ---
 
-## 📤 Uploading to CVAT
+## Uploading to CVAT
 
 Upload predicted masks directly into an existing CVAT Job, preserving any manual ground-truth frames:
 
@@ -134,7 +134,7 @@ The script will:
 
 ---
 
-## 🏋️ Model Training
+## Model Training
 
 To train or fine-tune YOLO11s-seg on your custom dataset:
 
@@ -154,7 +154,7 @@ A turnkey, self-contained Google Colab notebook is available at [`notebooks/trai
 
 ---
 
-## 🔒 Privacy & Dataset Notice
+## Privacy & Dataset Notice
 
 * **Proprietary Data:** Clinical and proprietary client datasets used to train the production weights are confidential and **not included** in this public repository.
 * **Custom Data Format:** To train with your own data, organize your dataset following standard YOLO segmentation layout:
@@ -171,6 +171,6 @@ A turnkey, self-contained Google Colab notebook is available at [`notebooks/trai
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
