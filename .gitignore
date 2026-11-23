@@ -71,6 +71,31 @@ train_local_80epochs.py
 infer_job234.py
 train_redness_colab.ipynb
 
+# Pore segmentation artifacts and datasets
+weights_clean/
+weights_external/
+pores_model/
+external_pore_zones/
+datasets_external/
+dataset_pores_*/
+pores_examples/
+test_cvat_frames/
+test_pores_output/
+beard_test_*/
+.tmp/
+.playwright-mcp/
+
+# Curator report binaries (text metrics and reports stay tracked)
+curator_report_package/**/*.png
+curator_report_package/**/*.jpg
+curator_report_package/**/*.jpeg
+curator_report_package/05_model_weights/
+
+# Root showcase images
+/*.jpg
+/*.jpeg
+/*.png
+
 # Editor & OS files
 .vscode/
 .idea/
