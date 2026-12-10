@@ -3,7 +3,7 @@
     "train": 208,
     "val": 42,
     "test": 49,
-    "test_note": "User-labeled Job 547 frames 501-599, every 2nd, frame 568 excluded; excluded from training.",
+    "test_note": "Held-out Job 547 frames 501-599, every 2nd, frame 568 excluded; excluded from training.",
     "test_dir": "D:\\cvat\\dataset_pores_547_test"
   },
   "experiment_1_baseline": {
@@ -77,7 +77,7 @@
     "conclusion": "Honest ensemble gain: +3.2 pp Dice / +4.3 pp IoU over the ResNet34 baseline on the 49-frame held-out test. Best single model is SegFormer-B1 (0.8088)."
   },
   "experiment_4_combined_finetune": {
-    "data": "dataset_pores_combined: 258 train (208 from 547 clean + 50 user-corrected from Job 546; 48 with masks, 2 negatives), 42 val; fixed 49-frame test unchanged",
+    "data": "dataset_pores_combined: 258 train (208 from 547 clean + 50 additional from Job 546; 48 with masks, 2 negatives), 42 val; fixed 49-frame test unchanged",
     "training": "warm-start from experiment_3 checkpoints, 15 epochs, lr=1e-4, same 640/768 pipeline",
     "models": [
       {"name": "pores_combined_ft_resnet34_640", "dice": 0.8027, "iou": 0.6763, "precision": 0.8752, "recall": 0.7565},
@@ -98,7 +98,7 @@
       "precision": -0.0140,
       "recall": 0.0339
     },
-    "conclusion": "Active learning works: 50 user-corrected Job 546 frames improved the honest test to Dice 0.8450 / IoU 0.7346 (+1.2 pp / +1.7 pp vs experiment 3), recall +3.4 pp, precision -1.4 pp. New honest best."
+    "conclusion": "Active learning works: 50 additional Job 546 frames improved the honest test to Dice 0.8450 / IoU 0.7346 (+1.2 pp / +1.7 pp vs experiment 3), recall +3.4 pp, precision -1.4 pp. New honest best."
   },
   "leaky_reference": {
     "models": ["pores_resnet34_640_v2", "pores_segformer_b1_640_v2", "pores_unetpp_r34_640_v2"],

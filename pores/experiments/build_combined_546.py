@@ -34,7 +34,7 @@ with Client(os.getenv("CVAT_URL"), check_server_version=False) as client:
     job = client.jobs.retrieve(546)
     fi = job.get_frames_info()
 
-# The 50 frames auto-annotated and then corrected in CVAT (frame 0 was pre-existing).
+# The 50 Job 546 frames used for fine-tuning (frame 0 was pre-existing).
 targets = [2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14] + list(range(18, 56))
 print("target frames:", len(targets))
 

@@ -1,47 +1,48 @@
-# CVAT Skin Auto-Annotators
+# Авторазметчики кожи для CVAT
 
-Two deep-learning auto-annotators for facial skin analysis, integrated with [CVAT](https://www.cvat.ai/) via `cvat-sdk`.
+Два пайплайна глубокого обучения для анализа кожи лица, интегрированные с [CVAT](https://www.cvat.ai/) через `cvat-sdk`.
 
-| Project | Task | Model | Honest metric |
+| Проект | Задача | Модель | Честная метрика |
 |---|---|---|---|
-| [Redness / erythema](redness/README.md) | Instance segmentation of redness / rosacea / inflammation | YOLO11s-seg | Mask mAP@50 **94.2%**, Recall **90.5%** (N=226) |
-| [Pores / skin texture](pores/README.md) | Semantic segmentation of `pores_texture` zones (forehead, nose, cheeks, chin) | U-Net + UNet++ + SegFormer-B1 ensemble | Dice **0.8450**, IoU **0.7346** (49 held-out frames) |
+| [Покраснения / эритема](redness/README.md) | Инстанс-сегментация покраснений / розацеа / воспалений | YOLO11s-seg | Mask mAP@50 **94.2%**, Recall **90.5%** (N=226) |
+| [Поры / текстура кожи](pores/README.md) | Семантическая сегментация зон `pores_texture` (лоб, нос, щёки, подбородок) | Ансамбль U-Net + UNet++ + SegFormer-B1 | Dice **0.8450**, IoU **0.7346** (49 отложенных кадров) |
 
-> The metrics are not directly comparable: redness is instance mAP on dermatology images; pores is dense semantic Dice on texture zones.
+> Метрики напрямую не сравнимы: у покраснений это instance mAP на дерматологических снимках, у пор — плотная семантическая Dice на зонах текстуры.
 
-## Why two separate pipelines
+## Почему два отдельных пайплайна
 
-- **Redness is a colour task.** Haemoglobin produces a clear spectral shift (`Lab a*`), so external dermatology datasets transfer well.
-- **Pores are a texture task.** Public pore datasets label individual points or macro cheek crops; they do **not** transfer to full-face texture zones. For pores, the gain comes from the company's own CVAT data and active learning (auto-annotate → human correction → retrain).
+- **Покраснения — это цвет.** Гемоглобин даёт чёткий спектральный сдвиг (`Lab a*`), поэтому внешние дерматологические датасеты хорошо переносятся.
+- **Поры — это текстура.** Публичные датасеты пор размечают отдельные точки или макрокадры щёк; на полнофейсовые зоны текстуры они **не переносятся**. Прирост даёт собственная разметка из CVAT и active learning (авторазметка → проверка → переобучение).
 
-## Repository layout
+## Структура репозитория
 
 ```
 .
-├── README.md                     # This overview
+├── README.md                     # Этот обзор
 ├── redness/
-│   └── README.md                 # Redness project
+│   ├── README.md                 # Проект покраснений
+│   └── model_report/             # Отчёт по качеству и бенчмаркам покраснений
 ├── pores/
-│   ├── README.md                 # Pores project
-│   ├── WEIGHTS.md                # Weight filenames + SHA-256 (weights not in repo)
-│   ├── reports/                  # Honest metrics / evaluation JSON
-│   └── experiments/              # Training / evaluation run scripts
-├── train.py / infer.py / upload_to_cvat.py       # Redness pipeline
-├── train_pores.py / infer_pores.py / eval_pores.py / upload_pores_to_cvat.py  # Pores pipeline
-├── prepare_dataset.py            # Redness dataset builder
-├── configs/                      # Dataset format examples
-├── notebooks/                    # Colab training notebook
-└── curator_report_package/       # Redness quality & benchmark report
+│   ├── README.md                 # Проект пор
+│   ├── WEIGHTS.md                # Имена весов + SHA-256 (веса не в репо)
+│   ├── reports/                  # Честные метрики / JSON-отчёты
+│   └── experiments/              # Скрипты прогонов обучения/оценки
+├── train.py / infer.py / upload_to_cvat.py       # Пайплайн покраснений
+├── train_pores.py / infer_pores.py / eval_pores.py / upload_pores_to_cvat.py  # Пайплайн пор
+├── prepare_dataset.py            # Сборка датасета покраснений
+├── configs/                      # Примеры формата датасета
+├── notebooks/                    # Ноутбук для обучения в Colab
+└── LICENSE                       # MIT
 ```
 
-## Weights
+## Веса
 
-Weights are **not** stored in this public repository: they were trained on proprietary client data.
+Веса **не хранятся** в публичном репозитории: они обучены на закрытых данных проекта.
 
-- **Pores:** delivered separately as `pores_weights_release.zip`. Filenames, sizes and SHA-256 are in [`pores/WEIGHTS.md`](pores/WEIGHTS.md).
-- **Redness:** production YOLO weights are also proprietary and not included.
+- **Поры:** передаются отдельно архивом `pores_weights_release.zip`. Имена, размеры и SHA-256 — в [`pores/WEIGHTS.md`](pores/WEIGHTS.md).
+- **Покраснения:** production-веса YOLO также не включены.
 
-## Quick start
+## Быстрый старт
 
 ```bash
 git clone https://github.com/ArtSky64/cvat-redness-annotator.git
@@ -49,18 +50,18 @@ cd cvat-redness-annotator
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 pip install -r requirements.txt
-cp .env.example .env            # fill CVAT_URL / CVAT_USERNAME / CVAT_PASSWORD
+cp .env.example .env            # заполнить CVAT_URL / CVAT_USERNAME / CVAT_PASSWORD
 ```
 
-Then open the sub-project:
+Дальше — нужный подпроект:
 
-- [Redness / erythema](redness/README.md)
-- [Pores / skin texture](pores/README.md)
+- [Покраснения / эритема](redness/README.md)
+- [Поры / текстура кожи](pores/README.md)
 
-## CVAT integration
+## Интеграция с CVAT
 
-Both pipelines upload native RLE masks into an existing CVAT Job through `cvat-sdk`. Existing manual annotations are preserved; already annotated frames are skipped unless `--overwrite` is passed.
+Оба пайплайна заливают нативные RLE-маски в существующий Job через `cvat-sdk`. Ручные аннотации сохраняются; уже размеченные кадры пропускаются, если не передан `--overwrite`.
 
-## License
+## Лицензия
 
-MIT — see [LICENSE](LICENSE).
+MIT — см. [LICENSE](LICENSE).

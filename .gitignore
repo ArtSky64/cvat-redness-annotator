@@ -88,11 +88,11 @@ pores_weights_release/
 .tmp/
 .playwright-mcp/
 
-# Curator report binaries (text metrics and reports stay tracked)
-curator_report_package/**/*.png
-curator_report_package/**/*.jpg
-curator_report_package/**/*.jpeg
-curator_report_package/05_model_weights/
+# Report binaries (text metrics and reports stay tracked)
+**/model_report/**/*.png
+**/model_report/**/*.jpg
+**/model_report/**/*.jpeg
+**/model_report/05_model_weights/
 
 # Root showcase images
 /*.jpg

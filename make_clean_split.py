@@ -26,7 +26,7 @@ print("total labeled:", len(all_items))
 print("index range:", all_items[0][0], "-", all_items[-1][0])
 
 # Export names use job order (1..300). Job frames 300..599 -> export index 1..300.
-# Clean (user-labeled) frames 501..599 -> export index 202..300; frame 568 -> index 269.
+# Clean frames 501..599 -> export index 202..300; frame 568 -> index 269.
 CLEAN_START_EXPORT_INDEX = 202
 SKIP_EXPORT_INDEX = 269
 clean = [(i, p) for i, p in all_items if i >= CLEAN_START_EXPORT_INDEX and i != SKIP_EXPORT_INDEX]

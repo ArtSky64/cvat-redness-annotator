@@ -6,7 +6,7 @@ $py = 'D:\cvat\.venv\Scripts\python.exe'
 $data = 'D:\cvat\dataset_pores_combined'
 $out = 'D:\cvat\weights_combined'
 
-Write-Output '=== FINE-TUNE ResNet34 on combined (547 clean + 546 corrected) ==='
+Write-Output '=== FINE-TUNE ResNet34 on combined (547 clean + 546 additional) ==='
 & $py 'D:\cvat\train_pores.py' --data-dir $data --arch Unet --encoder resnet34 --run-name combined_ft_resnet34_640 --init-weights 'D:\cvat\weights_clean\pores_clean_baseline_resnet34_640.pt' --img-size 640 --val-size 768 --epochs 15 --batch-size 2 --accum 4 --lr 1e-4 --out-dir $out --no-amp --seed 42
 if ($LASTEXITCODE -ne 0) { throw "ResNet34 failed: $LASTEXITCODE" }
 

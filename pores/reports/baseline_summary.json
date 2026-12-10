@@ -4,7 +4,7 @@
     "val": 42,
     "test": 49,
     "test_frames": "Job 547 export index 202..299, every 2nd; frame 568 excluded",
-    "test_note": "User-labeled frames 501-599; excluded from training. Honest held-out.",
+    "test_note": "Held-out frames 501-599; excluded from training. Honest held-out.",
     "images": "D:\\cvat\\dataset_pores_547_clean and D:\\cvat\\dataset_pores_547_test"
   },
   "honest_baseline": {
