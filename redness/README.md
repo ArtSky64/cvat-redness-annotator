@@ -45,7 +45,7 @@ cvat-redness-annotator/
 │   └── README.md                 # This document
 ├── pores/
 │   ├── README.md                 # Pores auto-annotator
-│   ├── weights/README.md         # Weight checksums (weights delivered separately)
+│   ├── WEIGHTS.md                # Weight checksums (weights delivered separately)
 │   └── reports/                  # Honest metrics / evaluation reports
 ├── .env.example                  # Template for CVAT credentials & configuration
 ├── .gitignore                    # Strict exclusion of proprietary data & weights
