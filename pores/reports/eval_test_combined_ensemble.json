@@ -1,0 +1,64 @@
+{
+  "infer_size": 768,
+  "val_count": 49,
+  "models": {
+    "pores_combined_ft_resnet34_640": {
+      "val_dice": 0.8027036967677009,
+      "val_iou": 0.6763472506897473,
+      "val_prec": 0.87524419824561,
+      "val_rec": 0.7564977259886215,
+      "best_thr": 0.25,
+      "use_anat": true,
+      "ms_no_tta": 57.617715205592305,
+      "fps_no_tta": 17.355773244943617,
+      "ms_tta": 96.92559130464518,
+      "fps_tta": 10.317192668517409,
+      "peak_vram_mb": 427.2822265625
+    },
+    "pores_combined_ft_unetpp_r34_640": {
+      "val_dice": 0.8291131946610566,
+      "val_iou": 0.7110465980239103,
+      "val_prec": 0.8683209590378511,
+      "val_rec": 0.8044225511293512,
+      "best_thr": 0.25,
+      "use_anat": true,
+      "ms_no_tta": 100.56799565284999,
+      "fps_no_tta": 9.943521231663933,
+      "ms_tta": 182.91023043465154,
+      "fps_tta": 5.467162758603984,
+      "peak_vram_mb": 784.1064453125
+    },
+    "pores_combined_ft_segformer_b1_640": {
+      "val_dice": 0.8187580417657003,
+      "val_iou": 0.6981190591244649,
+      "val_prec": 0.8081107304835309,
+      "val_rec": 0.8441661714688624,
+      "best_thr": 0.25,
+      "use_anat": true,
+      "ms_no_tta": 91.74335217761362,
+      "fps_no_tta": 10.899972327847978,
+      "ms_tta": 164.4912652213268,
+      "fps_tta": 6.079350162785099,
+      "peak_vram_mb": 554.5693359375
+    }
+  },
+  "best_ensemble": {
+    "models": [
+      "pores_combined_ft_resnet34_640",
+      "pores_combined_ft_unetpp_r34_640",
+      "pores_combined_ft_segformer_b1_640"
+    ],
+    "weights": [
+      0.34,
+      0.33,
+      0.33
+    ],
+    "val_dice": 0.8449932155537992,
+    "val_iou": 0.7346131447712716,
+    "val_prec": 0.8646628068043811,
+    "val_rec": 0.8369429441270586,
+    "thr": 0.28,
+    "use_anat": true,
+    "use_clean": false
+  }
+}

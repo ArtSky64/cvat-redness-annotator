@@ -1,0 +1,43 @@
+{
+  "protocol": {
+    "train": 208,
+    "val": 42,
+    "test": 49,
+    "test_frames": "Job 547 export index 202..299, every 2nd; frame 568 excluded",
+    "test_note": "User-labeled frames 501-599; excluded from training. Honest held-out.",
+    "images": "D:\\cvat\\dataset_pores_547_clean and D:\\cvat\\dataset_pores_547_test"
+  },
+  "honest_baseline": {
+    "model": "D:\\cvat\\weights_clean\\pores_clean_baseline_resnet34_640.pt",
+    "arch": "Unet + resnet34",
+    "train_size": 640,
+    "infer_size": 768,
+    "threshold": 0.25,
+    "use_anatomy_mask": true,
+    "dice": 0.8014,
+    "iou": 0.6745,
+    "precision": 0.8558,
+    "recall": 0.7690,
+    "fps_no_tta": 13.0,
+    "ms_no_tta": 76.6,
+    "vram_mb": 427,
+    "best_val_dice": 0.6258,
+    "best_val_iou": 0.4682,
+    "best_val_thr": 0.35
+  },
+  "leaky_reference": {
+    "models": [
+      "pores_resnet34_640_v2.pt",
+      "pores_segformer_b1_640_v2.pt",
+      "pores_unetpp_r34_640_v2.pt"
+    ],
+    "ensemble_weights": [0.34, 0.2, 0.46],
+    "threshold": 0.32,
+    "dice": 0.8973,
+    "iou": 0.8159,
+    "precision": 0.8908,
+    "recall": 0.9092,
+    "leak_note": "INFLATED: v2 models were trained on the old split that included these 49 test frames. Not a valid comparison."
+  },
+  "leak_gap_dice": 0.0959
+}

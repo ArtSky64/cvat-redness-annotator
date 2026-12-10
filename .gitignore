@@ -74,6 +74,7 @@ train_redness_colab.ipynb
 # Pore segmentation artifacts and datasets
 weights_clean/
 weights_external/
+weights_combined/
 pores_model/
 external_pore_zones/
 datasets_external/
@@ -82,6 +83,8 @@ pores_examples/
 test_cvat_frames/
 test_pores_output/
 beard_test_*/
+job546_*/
+pores_weights_release/
 .tmp/
 .playwright-mcp/
 

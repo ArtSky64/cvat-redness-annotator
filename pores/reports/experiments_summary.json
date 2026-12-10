@@ -1,0 +1,109 @@
+{
+  "protocol": {
+    "train": 208,
+    "val": 42,
+    "test": 49,
+    "test_note": "User-labeled Job 547 frames 501-599, every 2nd, frame 568 excluded; excluded from training.",
+    "test_dir": "D:\\cvat\\dataset_pores_547_test"
+  },
+  "experiment_1_baseline": {
+    "model": "pores_clean_baseline_resnet34_640.pt",
+    "arch": "Unet + resnet34",
+    "val_best_dice": 0.6258,
+    "val_best_iou": 0.4682,
+    "val_best_thr": 0.35,
+    "test": {
+      "dice": 0.8014,
+      "iou": 0.6745,
+      "precision": 0.8558,
+      "recall": 0.7690,
+      "thr": 0.25,
+      "fps_no_tta": 13.0,
+      "vram_mb": 427
+    }
+  },
+  "experiment_2_pore_zone_pretrain": {
+    "stage1": {
+      "data": "310 CC0 pore images -> density-derived zone masks (279 train / 31 val)",
+      "best_val_dice": 0.5867,
+      "best_val_iou": 0.4600,
+      "best_val_thr": 0.60,
+      "checkpoint": "D:\\cvat\\weights_external\\pores_pretrain_pore_zones_r34_640.pt"
+    },
+    "stage2": {
+      "init": "warm-start from stage1 on dataset_pores_547_clean",
+      "best_val_dice": 0.6299,
+      "best_val_iou": 0.4716,
+      "best_val_thr": 0.35,
+      "checkpoint": "D:\\cvat\\weights_clean\\pores_clean_ft_porepretrain_r34_640.pt"
+    },
+    "test": {
+      "dice": 0.7926,
+      "iou": 0.6607,
+      "precision": 0.8805,
+      "recall": 0.7330,
+      "thr": 0.25,
+      "fps_no_tta": 17.3,
+      "vram_mb": 427
+    },
+    "delta_vs_baseline": {
+      "dice": -0.0088,
+      "iou": -0.0138,
+      "precision": 0.0247,
+      "recall": -0.0360
+    },
+    "conclusion": "External macro cheek pore-zone pretraining did NOT transfer. It made the model more conservative: precision up, recall down 3.6 pp, Dice down 0.9 pp. Baseline remains best."
+  },
+  "experiment_3_honest_ensemble": {
+    "models": [
+      {"name": "pores_clean_baseline_resnet34_640", "dice": 0.8014, "iou": 0.6745, "precision": 0.8558, "recall": 0.7690, "fps_no_tta": 17.3, "vram_mb": 427},
+      {"name": "pores_clean_unetpp_r34_640", "dice": 0.7989, "iou": 0.6693, "precision": 0.8867, "recall": 0.7396, "fps_no_tta": 9.9, "vram_mb": 784},
+      {"name": "pores_clean_segformer_b1_640", "dice": 0.8088, "iou": 0.6829, "precision": 0.8430, "recall": 0.7867, "fps_no_tta": 11.0, "vram_mb": 555}
+    ],
+    "ensemble": {
+      "weights": [0.34, 0.33, 0.33],
+      "thr": 0.28,
+      "dice": 0.8333,
+      "iou": 0.7177,
+      "precision": 0.8787,
+      "recall": 0.8030
+    },
+    "delta_vs_baseline": {
+      "dice": 0.0319,
+      "iou": 0.0432,
+      "precision": 0.0229,
+      "recall": 0.0340
+    },
+    "conclusion": "Honest ensemble gain: +3.2 pp Dice / +4.3 pp IoU over the ResNet34 baseline on the 49-frame held-out test. Best single model is SegFormer-B1 (0.8088)."
+  },
+  "experiment_4_combined_finetune": {
+    "data": "dataset_pores_combined: 258 train (208 from 547 clean + 50 user-corrected from Job 546; 48 with masks, 2 negatives), 42 val; fixed 49-frame test unchanged",
+    "training": "warm-start from experiment_3 checkpoints, 15 epochs, lr=1e-4, same 640/768 pipeline",
+    "models": [
+      {"name": "pores_combined_ft_resnet34_640", "dice": 0.8027, "iou": 0.6763, "precision": 0.8752, "recall": 0.7565},
+      {"name": "pores_combined_ft_unetpp_r34_640", "dice": 0.8291, "iou": 0.7110, "precision": 0.8683, "recall": 0.8044},
+      {"name": "pores_combined_ft_segformer_b1_640", "dice": 0.8188, "iou": 0.6981, "precision": 0.8081, "recall": 0.8442}
+    ],
+    "ensemble": {
+      "weights": [0.34, 0.33, 0.33],
+      "thr": 0.28,
+      "dice": 0.8450,
+      "iou": 0.7346,
+      "precision": 0.8647,
+      "recall": 0.8369
+    },
+    "delta_vs_experiment_3": {
+      "dice": 0.0117,
+      "iou": 0.0169,
+      "precision": -0.0140,
+      "recall": 0.0339
+    },
+    "conclusion": "Active learning works: 50 user-corrected Job 546 frames improved the honest test to Dice 0.8450 / IoU 0.7346 (+1.2 pp / +1.7 pp vs experiment 3), recall +3.4 pp, precision -1.4 pp. New honest best."
+  },
+  "leaky_reference": {
+    "models": ["pores_resnet34_640_v2", "pores_segformer_b1_640_v2", "pores_unetpp_r34_640_v2"],
+    "test_dice": 0.8973,
+    "test_iou": 0.8159,
+    "note": "INVALID as a baseline: these 49 test frames were in the v2 training split. Do not use for comparison."
+  }
+}
